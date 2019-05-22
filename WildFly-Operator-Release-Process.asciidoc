@@ -1,0 +1,45 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+
+# Process to release WildFly Operator
+
+toc::[]
+
+## Requirements
+
+The release process of the WildFly Operator requires permission to push tags and commits to the https://github.com/wildfly/wildfly-operator[GitHub wildfly/wildlfy-operator repository] as well as the https://quay.io/repository/wildfly/wildfly-operator[quay.io/wildfly/wildfly-operator repository] 
+
+## Installation of wildfly-operator
+
+```
+$ git clone git@github.com:wildfly/wildfly-operator.git
+$ cd wildfly-operator
+```
+
+## Create a New Release
+
+The tag of the release is set with the environment variable `RELEASE_NAME` and follows the `x.y.z` pattern.
+
+```
+$ make clean release RELEASE_NAME=x.y.z DRY_RUN=false
+```
+
+The script will create a `x.y.z` tag of the operator and use this tag to build and push a corresponding Docker image to the https://quay.io/repository/wildfly/wildfly-operator[quay.io/wildfly/wildfly-operator] repository.
+
+## Remaining Tasks after the Script
+
+1. Check that the corresponding Docker image has been pushed to https://quay.io/repository/wildfly/wildfly-operator?tab=tags[quay.io/wildfly/wildfly-operator]
+  * The docker tag must be the same than the `RELEASE_NAME`value (`x.y.z`).
+2. Check that the Git tag is pushed to https://github.com/wildfly/wildfly-operator/tags[github.com/wildfly/wildfly-operator/tags]
+  * The Git tag must be the same than the `RELEASE_NAME`value (`x.y.z`).
+3. Close the corresponding milestone in https://github.com/wildfly/wildfly-operator/milestones[GitHub milestones]
+  * The closed milestone must be the same than the `RELEASE_NAME`value (`x.y.z`).
+4. If is not already created, create a new milestone in GitHub milestones (e.g. `x.(y+1).z` for a new minor milestone)
+4. Write the release notes in https://github.com/wildfly/wildfly-operator/releases[GitHub release]
