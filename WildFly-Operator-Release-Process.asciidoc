@@ -31,15 +31,22 @@ The tag of the release is set with the environment variable `RELEASE_NAME` and f
 $ make clean release RELEASE_NAME=x.y.z DRY_RUN=false
 ```
 
-The script will create a `x.y.z` tag of the operator and use this tag to build and push a corresponding Docker image to the https://quay.io/repository/wildfly/wildfly-operator[quay.io/wildfly/wildfly-operator] repository.
+The script will create a `x.y.z` Git tag of the operator and use this tag to build and push a corresponding Docker image to the https://quay.io/repository/wildfly/wildfly-operator[quay.io/wildfly/wildfly-operator] repository.
+
+### Manual verification
+
+Once the script is finished, you can manually verified that the release has been properly done:
+
+* Check that the corresponding Docker image has been pushed to https://quay.io/repository/wildfly/wildfly-operator?tab=tags[quay.io/wildfly/wildfly-operator]
+** The docker tag must be the same than the `RELEASE_NAME` value (`x.y.z`).
+* Check that the Git tag has been pushed to https://github.com/wildfly/wildfly-operator/tags[github.com/wildfly/wildfly-operator/tags]
+** The Git tag must be the same than the `RELEASE_NAME` value (`x.y.z`).
+* Check that the wildly-operator image is back to `latest` in master branch https://github.com/wildfly/wildfly-operator/blob/master/deploy/operator.yaml[deploy/operator.yaml] 
 
 ## Remaining Tasks after the Script
 
-1. Check that the corresponding Docker image has been pushed to https://quay.io/repository/wildfly/wildfly-operator?tab=tags[quay.io/wildfly/wildfly-operator]
-  * The docker tag must be the same than the `RELEASE_NAME`value (`x.y.z`).
-2. Check that the Git tag is pushed to https://github.com/wildfly/wildfly-operator/tags[github.com/wildfly/wildfly-operator/tags]
-  * The Git tag must be the same than the `RELEASE_NAME`value (`x.y.z`).
-3. Close the corresponding milestone in https://github.com/wildfly/wildfly-operator/milestones[GitHub milestones]
-  * The closed milestone must be the same than the `RELEASE_NAME`value (`x.y.z`).
-4. If is not already created, create a new milestone in GitHub milestones (e.g. `x.(y+1).z` for a new minor milestone)
-4. Write the release notes in https://github.com/wildfly/wildfly-operator/releases[GitHub release]
+
+. Close the corresponding milestone in https://github.com/wildfly/wildfly-operator/milestones[GitHub milestones]
+.. The closed milestone must be the same than the `RELEASE_NAME` value (`x.y.z`).
+. If is not already created, create a new milestone in GitHub milestones (e.g. `x.(y+1).z` for a new minor milestone)
+. Write the release notes in https://github.com/wildfly/wildfly-operator/releases[GitHub releases]
